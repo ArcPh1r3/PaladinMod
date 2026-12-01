@@ -26,7 +26,7 @@ namespace PaladinMod.States.Spells.Lunar
 
             this.FireShard();
         }
-
+        
         private void FireShard()
         {
                               //180 -> -90

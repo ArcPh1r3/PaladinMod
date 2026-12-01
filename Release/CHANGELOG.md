@@ -1,4 +1,8 @@
 ## Changelog
+
+`2.3.3`
+- hotfix for 1.5.1
+
 `2.3.2`
 - moved damagetype to not silly version (fixing breaking rex fruit)
 
