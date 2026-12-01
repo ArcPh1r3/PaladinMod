@@ -49,7 +49,10 @@ namespace PaladinMod.States.Spells.Lunar
                 fireProjectileInfo.rotation = Quaternion.LookRotation(aimRay.direction);
                 fireProjectileInfo.crit = base.characterBody.RollCrit();
                 fireProjectileInfo.damage = base.characterBody.damage * StaticValues.lunarBarrageDamageCoefficient;
-                fireProjectileInfo.damageTypeOverride = DamageTypeCombo.GenericSecondary | DamageType.FruitOnHit;
+                fireProjectileInfo.damageTypeOverride = DamageTypeCombo.GenericSecondary;
+                var damageType = fireProjectileInfo.damageTypeOverride.Value;
+                R2API.DamageAPI.AddModdedDamageType(ref damageType, DamageTypes.LunarKaboom);
+                fireProjectileInfo.damageTypeOverride = damageType;
                 fireProjectileInfo.damageColorIndex = DamageColorIndex.Default;
                 fireProjectileInfo.owner = base.gameObject;
                 fireProjectileInfo.procChainMask = default(ProcChainMask);

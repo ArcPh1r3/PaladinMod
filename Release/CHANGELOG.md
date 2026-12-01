@@ -1,4 +1,7 @@
 ## Changelog
+`2.3.2`
+- moved damagetype to not silly version (fixing breaking rex fruit)
+
 `2.3.1`
 - added missing dependency on r2api.proctype woops haha
   

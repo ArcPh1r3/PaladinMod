@@ -137,6 +137,7 @@ namespace PaladinMod
             Modules.Skills.SetupSkills(Modules.Prefabs.lunarKnightPrefab);
             //Modules.Skills.SetupSkills(Modules.Prefabs.nemPaladinPrefab);
             Modules.Survivors.RegisterSurvivors(); // register them into the body catalog
+            Modules.DamageTypes.Init();
             Modules.Buffs.RegisterBuffs(); // add and register custom buffs
             Modules.Projectiles.RegisterProjectiles(); // add and register custom projectiles
             Modules.Skins.RegisterSkins(); // add skins
@@ -377,7 +378,7 @@ namespace PaladinMod
 
             bool addingBuff = false;
 
-            if ((damageInfo.damageType & DamageType.FruitOnHit) > DamageType.Generic)
+            if (damageInfo.damageType.HasModdedDamageType(DamageTypes.LunarKaboom))
             {
                 if (damageInfo.attacker)
                 {
